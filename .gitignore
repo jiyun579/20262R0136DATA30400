@@ -1,0 +1,10 @@
+# Data and large intermediate files
+dataset/
+outputs_smoke/
+outputs/representations/
+outputs/runs/
+outputs/checkpoints/
+# Contains raw review text
+outputs/case_study.txt
+__pycache__/
+.ipynb_checkpoints/
