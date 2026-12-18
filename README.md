@@ -10,7 +10,7 @@ Given five reviews of the same unidentified product, the pipeline ranks the 50,0
 | `2.bi-encoder-zero-shot.ipynb` | Pretrained bi-encoder, no training | full catalog |
 | `3.bi-encoder-listwise.ipynb` | Bi-encoder fine-tuned with a list-wise loss (ListNet) | full catalog |
 | `4.late-interaction-listwise.ipynb` | ColBERT-style late interaction fine-tuned with the same loss | re-ranks 300 candidates |
-| `5.fusion.ipynb` | RRF and learned fusion of the four models, final submission | same 300 candidates |
+| `5.fusion.ipynb` | RRF and learned fusion of the four models | same 300 candidates |
 | `6.cross-encoder-rerank.ipynb` | Module: cross-encoder fine-tuned with the same loss, combined with the fusion score. Replaces the final submission only if it improves validation Recall@10 | top-50 of fusion |
 
 `utils.py` contains data loading, evaluation, and submission code. `encoder_utils.py` contains the list-wise loss and the code shared by the neural models.
@@ -51,7 +51,7 @@ To train every model again instead, run `TRAIN=1 bash run.sh` on an empty `outpu
 
 | Path | Content |
 |---|---|
-| `outputs/{studentID}_final.csv` | Final submission |
+| `outputs/2024320351_final.csv` | Final submission |
 | `outputs/submission/*.csv` | Submission file of each method, for the Kaggle comparison |
 | `outputs/metrics.json` | Validation Recall@k of every method and ablation |
 | `outputs/notebooks/` | Executed notebooks with their outputs |
