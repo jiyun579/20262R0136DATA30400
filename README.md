@@ -47,6 +47,15 @@ Training is skipped when the checkpoints already exist. `run.sh` downloads them 
 
 The expected MD5 of `outputs/2024320351_final.csv` is `1c75b877df4a7f95c7003fe4a1f52c08`.
 
+To check the result after `bash run.sh`:
+
+```bash
+md5sum outputs/2024320351_final.csv   # 1c75b877df4a7f95c7003fe4a1f52c08
+git status                            # no CSV or metrics.json listed: identical to the committed results
+```
+
+The executed notebooks in `outputs/notebooks/` are listed as modified, because they record run times.
+
 To train every model again instead, run `TRAIN=1 bash run.sh` on an empty `outputs/checkpoints/`.
 
 ## Outputs
@@ -60,6 +69,8 @@ To train every model again instead, run `TRAIN=1 bash run.sh` on an empty `outpu
 | `outputs/ablation_late_ep6_len384.log` | Log of a variant of notebook 4 (6 epochs, 384 product tokens), not used in the final solution |
 
 The results were produced on one RTX 4090 (24 GB). `outputs/environment.txt` lists the installed packages.
+
+**Cross-encoder variant**: the report also lists a cross-encoder trained with `EPOCHS = 2` in notebook 6 (validation Recall@10 0.7325 with fusion). It is not produced by `run.sh`; the final solution uses `EPOCHS = 4` with early stopping (0.7385).
 
 **Late interaction variant**: training for up to 6 epochs with 384 product tokens did not help (validation Recall@10: late interaction 0.6925 vs. 0.6970, fusion 0.7240 vs. 0.7245), so the final solution keeps 3 epochs and 256 tokens.
 
