@@ -20,6 +20,8 @@ Given five reviews of the same unidentified product, the pipeline ranks the 50,0
 **Environment**: Linux, Python 3.10 or 3.11, PyTorch 2.4 or later with CUDA, one GPU with 24 GB of memory (e.g., RTX 4090), 32 GB of RAM or more, and 30 GB of free disk space.
 
 ```bash
+git clone https://github.com/jiyun579/20262R0136DATA30400.git
+cd 20262R0136DATA30400
 bash run.sh
 ```
 
@@ -64,6 +66,6 @@ The results were produced on one RTX 4090 (24 GB). `outputs/environment.txt` lis
 ## Notes
 
 - **Validation**: 2,000 of the 20,000 training instances are held out. BM25 is tuned on training instances. The best epoch of each neural model is chosen on the validation set, so the validation scores of these models can be slightly optimistic. Learned fusion is evaluated with 5-fold cross-validation.
-- **Pretrained model**: `sentence-transformers/msmarco-bert-base-dot-v5` at a fixed revision. According to its model card, it was trained on MS MARCO, not on Amazon product data.
+- **Pretrained models**: `sentence-transformers/msmarco-bert-base-dot-v5` (bi-encoder and late interaction) and `cross-encoder/ms-marco-MiniLM-L12-v2` (cross-encoder), each at a fixed revision. According to their model cards, both were trained on MS MARCO, not on Amazon product data.
 - **Data**: only the provided dataset is used. The pipeline calls no LLM API.
 - **Randomness**: all seeds are fixed to 42. Training on a different GPU or PyTorch version can still change the results slightly, so use the checkpoints above for an exact comparison.
